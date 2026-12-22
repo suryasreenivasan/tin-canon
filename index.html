@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tin Canon</title>
+<meta name="description" content="A puzzle game about a wind-up bird who sings in harmony with its own past.">
+<meta name="theme-color" content="#17505a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0b740'/%3E%3Cellipse cx='15' cy='18' rx='10' ry='8.5' fill='%23d63d2c'/%3E%3Cpath d='M24 14l6 3-6 3z' fill='%2312343b'/%3E%3Ccircle cx='20' cy='15' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="b-levels" aria-label="Choose a level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+  <h1><span id="num"></span><span id="name"></span></h1>
+  <button id="b-mute" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8c2 2 2 6 0 8M18.500 5.500c3.500 3.500 3.500 9.500 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</header>
+<main>
+  <canvas id="game" role="img" aria-label="Puzzle board"></canvas>
+  <p id="hint" role="status" aria-live="polite"></p>
+</main>
+<footer>
+  <div class="tools">
+    <button id="b-undo"><b>Undo</b><kbd>Z</kbd></button>
+    <button id="b-retry"><b>Retry verse</b><kbd>R</kbd></button>
+    <button id="b-clear"><b>Clear echoes</b><kbd>C</kbd></button>
+    <button id="b-verse" class="primary"><b>New verse</b><kbd>Enter</kbd></button>
+  </div>
+  <div class="pad" role="group" aria-label="Move">
+    <button data-dir="4" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg></button>
+    <button data-dir="1" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M4 16h16L12 5z"/></svg></button>
+    <button data-dir="0" class="rest" aria-label="Rest for one beat"><b>Rest</b><kbd>Space</kbd></button>
+    <button data-dir="3" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M4 8h16l-8 11z"/></svg></button>
+    <button data-dir="2" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M8 4v16l11-8z"/></svg></button>
+  </div>
+</footer>
+<dialog id="levels" aria-labelledby="lt">
+  <div class="dhead"><h2 id="lt">Tin Canon</h2><button id="b-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+  <p>A wind-up bird, one short tune, and every bird it used to be.</p>
+  <div id="grid"></div>
+</dialog>
+<dialog id="won" aria-labelledby="wt">
+  <h2 id="wt"></h2>
+  <p id="wp"></p>
+  <div class="row"><button id="b-again">Play again</button><button id="b-next" class="primary">Next tune</button></div>
+</dialog>
+<noscript>Tin Canon needs JavaScript.</noscript>
+<script src="js/logic.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
