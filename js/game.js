@@ -109,7 +109,7 @@
     const grid = $('grid'); grid.textContent = '';
     LEVELS.forEach((def, i) => {
       const b = document.createElement('button'), t = document.createElement('canvas'), s = document.createElement('span'), done = save.solved[i] !== undefined;
-      D.thumb(t, def); s.textContent = `${i + 1}. ${def.name}${done ? ' ✓' : ''}`; b.append(t, s);
+      D.thumb(t, def); s.textContent = `${i + 1}. ${def.name}${done ? '\u00a0✓' : ''}`; b.append(t, s);
       b.disabled = !unlocked(i); if (done) b.classList.add('done'); if (i === index) b.setAttribute('aria-current', 'true');
       if (b.disabled) b.setAttribute('aria-label', s.textContent + ', locked');
       b.onclick = () => { $('levels').close(); load(i); }; grid.append(b);
