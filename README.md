@@ -2,7 +2,9 @@
 
 **A puzzle game about cooperating with your own past.** You are a wind-up tin bird with one short tune to play. When the tune ends it starts again, and the bird you just were plays along beside you as an echo. Have one echo hold a door, send another for the key, and fill every perch at the same moment.
 
-![The last level being solved: three birds, each holding a door for the next](assets/gameplay.gif)
+[![Tin Canon trailer: three birds from three runs open a door together](docs/trailer-preview.webp)](https://suryasreenivasan.github.io/#trailer-tin-canon)
+
+[▶ Watch the trailer with sound](https://suryasreenivasan.github.io/#trailer-tin-canon)
 
 **▶ Play it:** https://suryasreenivasan.github.io/tin-canon/
 
