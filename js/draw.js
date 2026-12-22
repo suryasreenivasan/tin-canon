@@ -105,7 +105,7 @@
   }
 
   function block(c, x, y, s, up, top, side, face) {   // a raised slab that sinks flush when open
-    const h = s * .3 * up, m = s * .06, w = s - m * 2;
+    const h = s * .17 * up, m = s * .06, w = s - m * 2;
     if (up > .02) { c.fillStyle = side; rr(c, x + m, y + m - h, w, w + h, s * .12); c.fill(); }
     c.save(); c.globalAlpha = .25 + .75 * up; c.fillStyle = top; rr(c, x + m, y + m - h, w, w, s * .12); c.fill(); c.restore();
     if (up < .98) { c.strokeStyle = top; c.lineWidth = s * .05; c.setLineDash([s * .1, s * .08]); rr(c, x + m * 1.5, y + m * 1.5, w - m, w - m, s * .1); c.stroke(); c.setLineDash([]); }
@@ -152,9 +152,9 @@
         c.fillStyle = f; c.beginPath(); c.arc(cx, cy + (held ? s * .03 : -s * .03), s * .37, 0, 7); c.fill();
         c.fillStyle = held ? '#fff' : CREAM; shape(c, k, cx, cy + (held ? s * .03 : -s * .03), s * .17); c.fill();
       } else if (ch === '*') {
-        c.lineWidth = s * .07; c.strokeStyle = held ? RED : BRASS_D; c.fillStyle = held ? '#ffe39a' : '#f6dc9b';
+        c.lineWidth = s * .07; c.strokeStyle = held ? BRASS : BRASS_D; c.fillStyle = held ? '#fffbe8' : '#f6dc9b';
         c.beginPath(); c.arc(cx, cy, s * .36, 0, 7); c.fill(); c.stroke();
-        c.fillStyle = held ? RED : BRASS_D; c.beginPath();  // a note
+        c.fillStyle = held ? BRASS : BRASS_D; c.beginPath();  // a note
         c.ellipse(cx - s * .05, cy + s * .12, s * .085, s * .065, -.4, 0, 7); c.fill();
         c.fillRect(cx + s * .005, cy - s * .2, s * .035, s * .32);
         c.beginPath(); c.moveTo(cx + s * .005, cy - s * .2); c.quadraticCurveTo(cx + s * .16, cy - s * .15, cx + s * .13, cy - s * .01); c.quadraticCurveTo(cx + s * .1, cy - s * .09, cx + s * .005, cy - s * .1); c.fill();

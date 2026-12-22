@@ -140,7 +140,7 @@
     const v = { level: g.level, lay, runs, beat, a: shown[i], b: shown[j], p: j === i ? 0 : Math.max(0, beat - i), dirs: runs.map(r => r[i] || 0), anim, face, time, won, calm, shake: calm ? 0 : shake, nudge: calm ? 0 : nudge, nudgeDir, bits };
     D.drawRoll(c, v); D.drawBoard(c, v);
   }
-  function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; tick(dt); draw(); requestAnimationFrame(frame); }
+  function frame(now) { let dt = Math.min(.5, (now - last) / 1000 || 0); last = now; for (; dt > 0; dt -= 1 / 30) tick(Math.min(dt, 1 / 30)); draw(); requestAnimationFrame(frame); }
 
   // --- input
   const KEYS = { ArrowUp: 1, ArrowRight: 2, ArrowDown: 3, ArrowLeft: 4, KeyW: 1, KeyD: 2, KeyS: 3, KeyA: 4, Space: 0, Period: 0 };

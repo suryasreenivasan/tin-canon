@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const LEVELS = [
-    { name: 'Wind Up', echoes: 0, beats: 12, hint: 'Reach the perch.',
+    { name: 'Wind Up', echoes: 0, beats: 12, hint: 'Arrow keys or swipe. Reach the perch.',
       map: ['@..  ', '  .  ', '  ...', '    *'] },
     { name: 'Hold the Door', echoes: 1, beats: 9, hint: 'Stand on the plate, then start a new verse.',
       map: ['..a   ', '.     ', '@..A.*'] },
@@ -24,7 +24,7 @@
       map: ['k   a   ', '.   .   ', '@.~~.AL*', '.   .   ', '.   a   '] },
     { name: 'Shadow Walk', echoes: 1, beats: 22, hint: 'What if that door had been open?',
       map: ['  ....A.k', '  . .  . ', ' .. .  . ', 'a@  .. Lb', ' B       ', ' .*      '] },
-    { name: 'Tin Canon', echoes: 2, beats: 20, hint: '',
+    { name: 'Full Canon', echoes: 2, beats: 20, hint: '',
       map: ['  @.A.k. ', '  ~    c ', '*B.C.. L*', '  .  t   ', ' b.a G   ', '     *   '] }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = LEVELS; else root.TinLevels = LEVELS;
