@@ -4,6 +4,8 @@
 
 ![The last level being solved: three birds, each holding a door for the next](assets/gameplay.gif)
 
+**▶ Play it:** https://suryasreenivasan.github.io/tin-canon/
+
 Twelve levels, no downloads, no libraries, no build step. Works with a keyboard, a mouse or a phone.
 
 ## How to play
