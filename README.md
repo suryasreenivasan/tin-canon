@@ -58,4 +58,4 @@ Open `index.html`, or run `python -m http.server` in this folder.
 
 ## Licence
 
-[MIT](LICENSE). Made with Claude (Opus 5.6).
+[MIT](LICENSE). Made by Surya Sreenivasan.
