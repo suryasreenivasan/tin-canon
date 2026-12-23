@@ -78,6 +78,11 @@ dialog p { margin: .4em 0 1.100em; }
 #grid canvas { width: 100%; height: 52px; flex: none; }
 #grid .done { background: var(--brass); box-shadow: 0 4px 0 #b37f1c; }
 #grid [aria-current] { outline: 3px solid var(--cream); outline-offset: 2px; }
+#echo { width: min(430px, calc(100vw - 24px)); }
+#echo ol { margin: .7em 0 1.200em; padding-left: 1.300em; }
+#echo li { margin-bottom: .5em; }
+.more { margin: 18px 0 0 !important; text-align: center; }
+.more a { color: var(--cream); display: inline-block; padding: 10px; }
 #won { width: min(380px, calc(100vw - 24px)); text-align: center; margin-bottom: 8vh; }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] { animation: pop .28s cubic-bezier(.2, 1.3, .4, 1); }
