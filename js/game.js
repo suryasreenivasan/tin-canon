@@ -24,6 +24,8 @@
     face = g.level.cells.map(() => 1).slice(0, 4); anim = g.level.cells.map((_, q) => target(q, g.state));
     $('num').textContent = index + 1; $('name').textContent = LEVELS[index].name; document.title = LEVELS[index].name + ' · Tin Canon';
     restHint(); buttons(); resize();
+    // Echoes are new on the first level that has one, so explain them there, once.
+    if (LEVELS[index].echoes && !save.met && save.solved[index] === undefined && !document.querySelector('dialog[open]')) { $('echo').showModal(); $('b-echo').focus(); }
   }
   function target(i, s) {
     const ch = g.level.cells[i];
@@ -162,6 +164,8 @@
   click($('b-undo'), () => act('undo')); click($('b-retry'), () => act('retry')); click($('b-clear'), () => act('clear')); click($('b-verse'), () => act('verse'));
   click($('b-levels'), menu); click($('b-mute'), () => mute(!A.muted)); $('b-close').onclick = () => $('levels').close();
   document.querySelectorAll('.pad button').forEach(b => click(b, () => act('move', +b.dataset.dir)));
+  $('b-echo').onclick = () => $('echo').close();
+  $('echo').addEventListener('close', () => { save.met = true; store(); });
   $('b-again').onclick = () => { $('won').close(); load(index); };
   $('b-next').onclick = () => { $('won').close(); if (index === LEVELS.length - 1) menu(); else load(index + 1); };
   $('won').addEventListener('cancel', e => { e.preventDefault(); $('b-again').click(); });

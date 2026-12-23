@@ -6,6 +6,13 @@
 <title>Tin Canon</title>
 <meta name="description" content="A puzzle game about a wind-up bird who sings in harmony with its own past.">
 <meta name="theme-color" content="#17505a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tin Canon">
+<meta property="og:description" content="A puzzle game about a wind-up bird who sings in harmony with its own past.">
+<meta property="og:url" content="https://suryasreenivasan.github.io/tin-canon/">
+<meta property="og:image" content="https://suryasreenivasan.github.io/tin-canon/docs/og.jpg">
+<meta property="og:image:alt" content="Tin Canon: small tin birds hold doors open for each other on a puzzle board.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0b740'/%3E%3Cellipse cx='15' cy='18' rx='10' ry='8.5' fill='%23d63d2c'/%3E%3Cpath d='M24 14l6 3-6 3z' fill='%2312343b'/%3E%3Ccircle cx='20' cy='15' r='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,6 +45,16 @@
   <div class="dhead"><h2 id="lt">Tin Canon</h2><button id="b-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
   <p>A wind-up bird, one short tune, and every bird it used to be.</p>
   <div id="grid"></div>
+  <p class="more"><a href="https://suryasreenivasan.github.io/">More projects</a></p>
+</dialog>
+<dialog id="echo" aria-labelledby="et">
+  <h2 id="et">Meet your echo</h2>
+  <ol>
+    <li>Walk onto the plate and stay there. The door opens, but only while you stand on it.</li>
+    <li>Start a <b>new verse</b>. You go back to the start.</li>
+    <li>Your last run plays again beside you as an echo. It holds the door, so you can walk through.</li>
+  </ol>
+  <div class="row"><button id="b-echo" class="primary">Got it</button></div>
 </dialog>
 <dialog id="won" aria-labelledby="wt">
   <h2 id="wt"></h2>
