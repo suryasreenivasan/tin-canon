@@ -8,7 +8,7 @@
 
 **▶ Play it:** https://suryasreenivasan.github.io/tin-canon/
 
-Twelve levels, no downloads, no libraries, no build step. Works with a keyboard, a mouse or a phone.
+Twenty-four levels, no downloads, no libraries, no build step. Works with a keyboard, a mouse or a phone.
 
 ## How to play
 
@@ -46,7 +46,7 @@ This takes a few seconds and needs Chrome or Edge. You can also open `dev/prove.
 
 1. a recorded solution works in the real game,
 2. **no** solution exists with fewer echoes than the level gives you,
-3. in the three levels about knocking (9, 11 and 12), no solution exists without it.
+3. in the seven levels about knocking (18 to 24), no solution exists without it.
 
 Checks 2 and 3 are exhaustive. A run is recorded in a world that holds only the earlier echoes, so the solver ([`dev/solver.js`](dev/solver.js)) plays all of those worlds side by side, one beat at a time, and tries every move for every bird.
 

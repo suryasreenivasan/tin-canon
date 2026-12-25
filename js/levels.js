@@ -1,4 +1,5 @@
-/* The twelve levels. `echoes` is how many past runs may play beside you; `beats` is the length of a verse. */
+/* The levels, in order. Progress is saved by name, so levels can be added or moved, but not renamed.
+ * `echoes` is how many past runs may play beside you; `beats` is the length of a verse. */
 (function (root) {
   'use strict';
   const LEVELS = [
@@ -10,20 +11,44 @@
       map: ['a...b   ', '  .     ', '  @     ', '  ..A.B*'] },
     { name: 'Chord', echoes: 1, beats: 10, hint: 'Fill every perch at once.',
       map: ['*...a  ', '   .   ', '   @.A*'] },
+    { name: 'Dance Steps', echoes: 1, beats: 14, hint: 'Move in time with your echo.',
+      map: ['a.b     ', ' .      ', '@.A.B.A*'] },
     { name: 'Errand', echoes: 1, beats: 14, hint: 'Walk into a lock with a key.',
       map: ['k..@..A*', '   .    ', '   L    ', '   a    '] },
     { name: 'Lever', echoes: 1, beats: 10, hint: 'Rests are part of the tune.',
       map: ['t      ', '@..O.G*'] },
+    { name: 'Left and Right', echoes: 1, beats: 9, hint: 'One flip opens one gate and shuts the other.',
+      map: ['*O..@.t', '      G', '      *'] },
     { name: 'Paper Floor', echoes: 1, beats: 15, hint: 'Paper holds until the last bird steps off.',
       map: ['k   a   ', '.   .   ', '@.~~.AL*'] },
+    { name: 'Stand In', echoes: 1, beats: 14, hint: 'Who holds the paper while you are away?',
+      map: ['@.~.k', '.    ', 'L    ', '*    '] },
+    { name: 'Double Flip', echoes: 1, beats: 9, hint: 'Two flips undo each other.',
+      map: ['@..~tO.*'] },
+    { name: 'Two Keys', echoes: 1, beats: 14, hint: 'A bird can carry one key.',
+      map: ['k..@..k', '   ~   ', '   L   ', '   L   ', '   *   '] },
     { name: 'Trio', echoes: 2, beats: 12, hint: 'Three voices now.',
       map: ['a.     ', ' .     ', 'b.@.B.a', '  .    ', '  A    ', '  *    '] },
-    { name: 'Knock', echoes: 1, beats: 11, hint: 'Push a shut door. Your echo will remember.',
-      map: ['a.@.A..b', '  .     ', '  B     ', '  *     '] },
+    { name: 'Full House', echoes: 2, beats: 14, hint: '',
+      map: ['*O.@.t..a', '   A  G  ', '   *  *  '] },
+    { name: 'Bridge Crew', echoes: 2, beats: 18, hint: '',
+      map: ['a.@.~~.k', '  .     ', '  A     ', '  L     ', '  *     '] },
     { name: 'Convoy', echoes: 2, beats: 16, hint: '',
       map: ['k   a   ', '.   .   ', '@.~~.AL*', '.   .   ', '.   a   '] },
+    { name: 'Three Exits', echoes: 2, beats: 18, hint: '',
+      map: ['k.~.@.a', '  O A t', '  * L G', '    * *'] },
+    { name: 'Knock', echoes: 1, beats: 11, hint: 'Push a shut door. Your echo will remember.',
+      map: ['a.@.A..b', '  .     ', '  B     ', '  *     '] },
+    { name: 'Thank You', echoes: 1, beats: 11, hint: 'You open mine, I open yours.',
+      map: ['a@.A.t', 'G    .', '*    *'] },
+    { name: 'Leapfrog', echoes: 1, beats: 14, hint: '',
+      map: ['a@.A.bC*', ' B      ', ' c      ', ' *      '] },
+    { name: 'Side Step', echoes: 1, beats: 14, hint: 'An echo keeps walking, wherever it is.',
+      map: ['   .A.', '   . .', ' a@. b', ' B    ', '*.    '] },
     { name: 'Shadow Walk', echoes: 1, beats: 22, hint: 'What if that door had been open?',
       map: ['  ....A.k', '  . .  . ', ' .. .  . ', 'a@  .. Lb', ' B       ', ' .*      '] },
+    { name: 'Round Robin', echoes: 2, beats: 16, hint: '',
+      map: ['a@.A.bC*', 'C.      ', '*B      ', ' c      ', ' *      '] },
     { name: 'Full Canon', echoes: 2, beats: 20, hint: '',
       map: ['  @.A.k. ', '  ~    c ', '*B.C.. L*', '  .  t   ', ' b.a G   ', '     *   '] }
   ];

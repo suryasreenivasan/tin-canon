@@ -8,7 +8,14 @@
   const save = { solved: {}, at: 0, muted: false };
   try { Object.assign(save, JSON.parse(localStorage.getItem('tin-canon') || '{}')); } catch (e) { /* private mode: play without saving */ }
   const store = () => { try { localStorage.setItem('tin-canon', JSON.stringify(save)); } catch (e) { /* same */ } };
-  const unlocked = i => i === 0 || save.solved[i - 1] !== undefined || (i > 1 && save.solved[i - 2] !== undefined);
+  // Progress is kept by level name. Saves from the 12-level version used positions: translate them once.
+  const FIRST = ['Wind Up', 'Hold the Door', 'Two Doors', 'Chord', 'Errand', 'Lever', 'Paper Floor', 'Trio', 'Knock', 'Convoy', 'Shadow Walk', 'Full Canon'];
+  if (typeof save.at === 'number') {
+    save.solved = Object.fromEntries(Object.entries(save.solved).map(([k, v]) => [FIRST[k] || k, v]));
+    save.at = FIRST[save.at] || FIRST[0];
+  }
+  const solved = i => save.solved[LEVELS[i].name];
+  const unlocked = i => i <= LEVELS.reduce((far, _, k) => solved(k) !== undefined ? k + 2 : far, 0);   // two past the furthest one solved
 
   let index, g, anim, face, lay, W = 0, H = 0, dpr = 1;
   let shown, runs, beat, speed;     // what is on screen: a list of states, and a position in it that glides
@@ -20,12 +27,12 @@
   function sync() { shown = g.states.slice(); runs = g.runs.map(r => r.slice()); beat = g.live.length; }
   function load(i) {
     index = Math.max(0, Math.min(LEVELS.length - 1, i)); g = new T.Session(LEVELS[index]);
-    save.at = index; store(); sync(); after = null; queue = []; autoAt = 0; won = -1; wonDone = false; bits = []; shake = nudge = 0;
+    save.at = LEVELS[index].name; store(); sync(); after = null; queue = []; autoAt = 0; won = -1; wonDone = false; bits = []; shake = nudge = 0;
     face = g.level.cells.map(() => 1).slice(0, 4); anim = g.level.cells.map((_, q) => target(q, g.state));
     $('num').textContent = index + 1; $('name').textContent = LEVELS[index].name; document.title = LEVELS[index].name + ' · Tin Canon';
     restHint(); buttons(); resize();
     // Echoes are new on the first level that has one, so explain them there, once.
-    if (LEVELS[index].echoes && !save.met && save.solved[index] === undefined && !document.querySelector('dialog[open]')) { $('echo').showModal(); $('b-echo').focus(); }
+    if (LEVELS[index].echoes && !save.met && solved(index) === undefined && !document.querySelector('dialog[open]')) { $('echo').showModal(); $('b-echo').focus(); }
   }
   function target(i, s) {
     const ch = g.level.cells[i];
@@ -84,7 +91,7 @@
     if (!dir) A.play('rest');
     new Set(r.events.map(e => e.type)).forEach(k => { if (k !== 'wall') A.play(k); });
     if (openDoors(g.state) !== wasOpen) A.play('door');
-    if (navigator.vibrate && r.knocked) navigator.vibrate(12);
+    if (r.knocked && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(12);
     glide(t + 1, BEAT, g.state.solved ? win : null);
     if (!g.state.solved && g.beatsLeft === 0) {
       if (g.canRecord) autoAt = time + BEAT + AUTO;
@@ -95,22 +102,22 @@
   const openDoors = s => g.level.cells.map((ch, i) => 'ABC'.includes(ch) && T.isOpen(g.level, s, i) ? 1 : 0).join('');
 
   function win() {
-    won = 0; queue = []; const beats = g.runs.reduce((a, r) => a + r.length, 0), best = save.solved[index];
-    save.solved[index] = best === undefined ? beats : Math.min(best, beats); store(); A.song(g.runs); buttons(); show('');
+    won = 0; queue = []; const beats = g.runs.reduce((a, r) => a + r.length, 0), best = solved(index);
+    save.solved[LEVELS[index].name] = best === undefined ? beats : Math.min(best, beats); store(); A.song(g.runs); buttons(); show('');
     if (!calmQ.matches) for (const p of g.level.perches) for (let i = 0; i < 16; i++) {
       const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 3 + Math.random() * 4;
       bits.push({ x: p % g.level.w + .5, y: (p / g.level.w | 0) + .3, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 0, vr: (Math.random() - .5) * 8, life: 1.2 + Math.random() * .8, c: D.colours[i % 5] });
     }
-    const all = LEVELS.every((_, i) => save.solved[i] !== undefined), lastOne = index === LEVELS.length - 1;
+    const all = LEVELS.every((_, i) => solved(i) !== undefined), lastOne = index === LEVELS.length - 1;
     $('wt').textContent = lastOne ? 'The whole canon sings' : ['In tune', 'Lovely', 'Encore', 'In harmony'][index % 4];
-    $('wp').textContent = `${beats} beats in ${g.runs.length} ${g.runs.length > 1 ? 'verses' : 'verse'}` + (best !== undefined && best < beats ? `. Your best is ${best}.` : '.') + (lastOne && all ? ' All twelve tunes solved. Thank you for playing.' : '');
+    $('wp').textContent = `${beats} beats in ${g.runs.length} ${g.runs.length > 1 ? 'verses' : 'verse'}` + (best !== undefined && best < beats ? `. Your best is ${best}.` : '.') + (lastOne && all ? ` All ${LEVELS.length} tunes solved. Thank you for playing.` : '');
     $('b-next').textContent = lastOne ? 'All tunes' : 'Next tune';
   }
 
   function menu() {
     const grid = $('grid'); grid.textContent = '';
     LEVELS.forEach((def, i) => {
-      const b = document.createElement('button'), t = document.createElement('canvas'), s = document.createElement('span'), done = save.solved[i] !== undefined;
+      const b = document.createElement('button'), t = document.createElement('canvas'), s = document.createElement('span'), done = solved(i) !== undefined;
       D.thumb(t, def); s.textContent = `${i + 1}. ${def.name}${done ? '\u00a0✓' : ''}`; b.append(t, s);
       b.disabled = !unlocked(i); if (done) b.classList.add('done'); if (i === index) b.setAttribute('aria-current', 'true');
       if (b.disabled) b.setAttribute('aria-label', s.textContent + ', locked');
@@ -188,5 +195,5 @@
 
   // hooks for dev/ (screenshots and tests)
   window.TinCanon = { load, act, tick, draw, get session() { return g; }, get busy() { return !!after || !!autoAt; } };
-  mute(!!save.muted); load(save.at | 0); requestAnimationFrame(frame);
+  mute(!!save.muted); load(LEVELS.findIndex(l => l.name === save.at)); requestAnimationFrame(frame);
 })();

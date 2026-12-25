@@ -72,7 +72,7 @@ dialog { border: 6px solid var(--brass); border-radius: 18px; background: var(--
 dialog::backdrop { background: rgb(8 28 33 / .72); }
 dialog h2 { margin: 0; font-size: 1.700rem; line-height: 1.15; color: var(--brass); text-wrap: balance; }
 dialog p { margin: .4em 0 1.100em; }
-.dhead { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.dhead { position: sticky; top: -20px; z-index: 1; padding: 6px 0; background: var(--deep); box-shadow: 0 -12px 0 var(--deep); display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px 10px; }
 #grid button { flex-direction: column; padding: 8px 6px; gap: 4px; font-size: .86rem; line-height: 1.2; }
 #grid canvas { width: 100%; height: 52px; flex: none; }
